@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>HAMZA KEY STORE</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">H</span><span>HAMZA <b>KEY STORE</b><small>DIGITAL LICENSES</small></span></a>
+    <a class="nav-link" href="#products">Products</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> OFFICIAL DIGITAL STORE</div>
+      <h1>Unlock your <em>premium</em><br>experience.</h1>
+      <p>Choose a digital product, select your license, and complete checkout securely.</p>
+      <a class="primary-btn" href="#products">Explore products <span>↗</span></a>
+    </section>
+    <section class="trust-row">
+      <div><strong>01</strong><span>Choose a product</span></div>
+      <div><strong>02</strong><span>Secure checkout</span></div>
+      <div><strong>03</strong><span>Get your license</span></div>
+    </section>
+    <section id="products" class="products-section">
+      <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Available licenses</h2></div><span class="live"><i></i> LIVE CATALOG</span></div>
+      <div id="productsGrid" class="product-grid"><div class="loading">Loading products…</div></div>
+    </section>
+
+    <section class="upi-panel" id="upi-payment">
+      <div class="eyebrow">MANUAL UPI OPTION</div>
+      <h2>Pay using UPI QR</h2>
+      <p>Scan this QR with your UPI app and enter the exact amount shown for your order.</p>
+      <img class="upi-qr" src="/upi-qr.jpg" alt="HAMZA KEY STORE UPI payment QR code">
+      <div class="upi-id-row"><span>UPI ID: <strong>rubelmomin95@ibl</strong></span><button type="button" id="copyUpi">Copy UPI ID</button></div>
+      <p class="upi-warning">Manual payments are checked by the store owner. A QR scan or payment screenshot alone does not automatically verify payment or release a license. Keep your order details and contact store support after paying.</p>
+    </section>
+    <section class="notice"><b>Before you buy</b><p>Only purchase licenses for software you are authorized to use. Product names, descriptions, prices, and stock are managed by the store owner. Keep your order details private.</p></section>
+  </main>
+  <footer><span>© <span id="year"></span> HAMZA KEY STORE</span><span>Secure digital checkout · <a href="/admin.html" style="color:#ff667c">Admin</a></span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

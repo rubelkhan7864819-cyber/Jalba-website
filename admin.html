@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0f"><title>Admin | HAMZA KEY STORE</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .admin-wrap{max-width:980px;margin:42px auto;padding:0 20px}
+    .admin-card{background:#15151d;border:1px solid #30303b;border-radius:16px;padding:22px;margin:18px 0}
+    .admin-card h2{margin:0 0 14px}.admin-form{display:grid;gap:12px}
+    .admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:13px;border-radius:9px;border:1px solid #41414d;background:#0d0d13;color:#fff;font:inherit}
+    .admin-form textarea{min-height:110px;resize:vertical}
+    .admin-form button{padding:13px 18px;border:0;border-radius:9px;background:#e63750;color:white;font-weight:700}
+    .admin-muted{color:#aaa;font-size:14px}.admin-status{margin-top:12px;color:#f3c7ce;white-space:pre-wrap}
+    .admin-table{width:100%;border-collapse:collapse;font-size:14px}.admin-table td,.admin-table th{padding:10px;border-bottom:1px solid #333;text-align:left}
+    .admin-table-wrap{overflow:auto}.admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+    .admin-top a{color:#ff667c}.danger{background:#444!important}
+  </style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-icon">H</span><span>HAMZA <b>KEY STORE</b><small>ADMIN PANEL</small></span></a><a class="nav-link" href="/">Store</a></header>
+<main class="admin-wrap">
+  <div class="admin-top"><div><div class="eyebrow">PRIVATE AREA</div><h1>Admin panel</h1><p class="admin-muted">Add inventory keys and manage your catalog. Keep your admin token private.</p></div><button id="logout" class="danger" type="button">Log out</button></div>
+  <section class="admin-card">
+    <h2>Admin login</h2>
+    <form id="loginForm" class="admin-form"><input id="token" type="password" autocomplete="current-password" placeholder="Admin token from server .env" required><button>Connect securely</button></form>
+    <div id="loginStatus" class="admin-status" role="status"></div>
+  </section>
+  <section class="admin-card">
+    <h2>Add a product / tournament pass</h2>
+    <form id="productForm" class="admin-form">
+      <input id="productName" maxlength="80" placeholder="Product or tournament pass name" required>
+      <input id="productPrice" type="number" min="1" step="0.01" placeholder="Price in INR" required>
+      <textarea id="productDescription" maxlength="300" placeholder="Short description"></textarea>
+      <button type="submit">Add product</button>
+    </form><div id="productStatus" class="admin-status"></div>
+  </section>
+  <section class="admin-card">
+    <h2>Add login keys</h2>
+    <form id="keysForm" class="admin-form">
+      <select id="productSelect" required><option value="">Connect and load products first</option></select>
+      <textarea id="keysInput" placeholder="Paste one unused key per line" required></textarea>
+      <p class="admin-muted">Keys are stored on the server. Duplicate keys are rejected.</p>
+      <button type="submit">Save keys</button>
+    </form><div id="keysStatus" class="admin-status"></div>
+  </section>
+  <section class="admin-card">
+    <div class="admin-top"><h2>Recent orders</h2><button id="refreshOrders" type="button">Refresh</button></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="ordersBody"><tr><td colspan="5">Connect to load orders.</td></tr></tbody></table></div>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body></html>
